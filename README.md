@@ -29,6 +29,17 @@ This is not a closed book assessment.
 
 ## Extra Thoughts
 If you have time, answer the following questions:
+
 - What changes you would make to this interfaces for use in an RTOS
 environment?
+
+For use in an RTOS environment I would
+* add to the driver functions to read and write the interrupt controlling registers 
+* add to the driver a function to read the status register
+* connect the interrupt pin (7) and the DRDY pin (8) of the sensor to either 1 (shared) or 2 INPUTs of my controller and have it trigger an interrupt routine that awakes a task which reads the interrupt register (INT_SRC 0x31) and/or the data ready register and then selects what to do.
+
+
 - How might the I2C API be improved
+
+Assuming the controller has a lower level API that operates on the SCL and SDA lines to implement the I2C protocol, capable of single and multi-byte reads and writes as hinted by the printf messages (otherwise the length of packet is useless), the I2C API can be improved by returning a "STATUS_ERROR" result in case of errors during the I2C transaction.
+
