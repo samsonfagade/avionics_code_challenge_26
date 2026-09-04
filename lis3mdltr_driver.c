@@ -8,14 +8,14 @@
 #define LIS3MDLTR_I2C_RD_ADDRESS 0x39
 #define LIS3MDLTR_I2C_WR_ADDRESS 0x38
 
+#define LIS3MDLTR_AUTO_INCREMENT 0x80
 
+// Register addresses for the LIS3MDLTR sensor
 #define LIS3MDLTR_CTRL_REG1   0x20
 #define LIS3MDLTR_CTRL_REG2   0x21
 #define LIS3MDLTR_CTRL_REG3   0x22
 #define LIS3MDLTR_CTRL_REG4   0x23
 #define LIS3MDLTR_CTRL_REG5   0x24
-
-#define LIS3MDLTR_INT_CFG     0x30
 
 #define LIS3MDLTR_REG_OUT_X_L 0x28
 #define LIS3MDLTR_REG_OUT_X_H 0x29
@@ -23,6 +23,9 @@
 #define LIS3MDLTR_REG_OUT_Y_H 0x2B
 #define LIS3MDLTR_REG_OUT_Z_L 0x2C
 #define LIS3MDLTR_REG_OUT_Z_H 0x2D
+
+#define LIS3MDLTR_INT_CFG     0x30
+
 
 
 lis3mdltr_status_t lis3mdltr_get_fullscale(lis3mdltr_fullscale_t *fullscale)
@@ -221,7 +224,7 @@ lis3mdltr_status_t lis3mdltr_read_axis(lis3mdltr_axis_t axis, int16_t *value)
     }
 
     uint8_t buffer[2] = {0};
-    const uint8_t reg_address = LIS3MDLTR_REG_OUT_X_L + (axis * 2);
+    const uint8_t reg_address = LIS3MDLTR_REG_OUT_X_L + (axis * 2) | LIS3MDLTR_AUTO_INCREMENT;
 
     // This read assumes that the I2C API auto increments the register address for multi-byte reads.
     if (i2c_read(LIS3MDLTR_I2C_RD_ADDRESS, reg_address, 2, buffer) == STATUS_OK)
